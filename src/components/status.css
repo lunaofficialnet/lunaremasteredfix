@@ -1,0 +1,229 @@
+.status-section {
+  position: relative;
+  padding: 100px 0 90px;
+  border-top: 1px solid var(--border);
+}
+
+.status-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px 22px;
+  border-radius: 16px;
+  margin-top: 36px;
+}
+
+.status-banner strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.status-banner p {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.status-banner-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px currentColor;
+}
+
+.status-banner--operational .status-banner-dot {
+  background: var(--green);
+  color: var(--green);
+}
+.status-banner--degraded .status-banner-dot {
+  background: var(--warning);
+  color: var(--warning);
+}
+.status-banner--outage .status-banner-dot {
+  background: var(--error);
+  color: var(--error);
+}
+.status-banner--maintenance .status-banner-dot {
+  background: var(--purple-2);
+  color: var(--purple-2);
+}
+
+.status-updated {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--dim);
+}
+
+.status-services {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.status-service {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+}
+
+.status-service-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-service--operational .status-service-dot {
+  background: var(--green);
+}
+.status-service--degraded .status-service-dot {
+  background: var(--warning);
+}
+.status-service--outage .status-service-dot {
+  background: var(--error);
+}
+.status-service--maintenance .status-service-dot {
+  background: var(--purple-2);
+}
+
+.status-service-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.status-service-name {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status-service-note {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.status-service-label {
+  font-size: 10px;
+  text-transform: capitalize;
+  color: var(--dim);
+  flex-shrink: 0;
+}
+
+.status-issues {
+  margin-top: 32px;
+}
+
+.status-issues-title {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.status-issue-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.status-issue {
+  padding: 20px 22px;
+  border-radius: 16px;
+  border-left: 3px solid var(--border-strong);
+}
+
+.status-issue--minor {
+  border-left-color: var(--warning);
+}
+.status-issue--major {
+  border-left-color: #fb923c;
+}
+.status-issue--critical {
+  border-left-color: var(--error);
+}
+.status-issue--info {
+  border-left-color: var(--purple-2);
+}
+
+.status-issue-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.status-issue-state {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #dcdae8;
+}
+
+.status-issue-state--resolved {
+  color: var(--green);
+}
+
+.status-issue-severity {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--dim);
+}
+
+.status-issue-time {
+  font-size: 11px;
+  color: var(--dim);
+  margin-left: auto;
+}
+
+.status-issue h4 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.status-issue p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.status-issue-affected {
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--dim);
+}
+
+.status-clear {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--dim);
+}
+
+@media (max-width: 640px) {
+  .status-updated {
+    margin-left: 0;
+    width: 100%;
+  }
+}

@@ -1,0 +1,49 @@
+.purchase-ack-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(5, 6, 12, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.purchase-ack {
+  width: min(440px, 100%);
+  padding: 28px 28px 24px;
+  border-radius: 18px;
+}
+
+.purchase-ack h3 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.purchase-ack p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.purchase-ack-terms {
+  margin-top: 14px;
+}
+
+.purchase-ack-terms a {
+  color: var(--purple-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.purchase-ack-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}

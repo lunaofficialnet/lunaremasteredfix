@@ -1,0 +1,39 @@
+.cursor-spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.55;
+  contain: layout size style;
+}
+
+/* Blurred washes — no hard radial edge, no bright core on the pointer */
+.cursor-spotlight-bloom {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 220px;
+  height: 220px;
+  margin: -110px 0 0 -110px;
+  border-radius: 50%;
+  background: rgba(124, 88, 220, 0.55);
+  filter: blur(72px);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.cursor-spotlight-bloom--wide {
+  width: 420px;
+  height: 420px;
+  margin: -210px 0 0 -210px;
+  background: rgba(76, 42, 158, 0.35);
+  filter: blur(110px);
+  opacity: 0.65;
+}
+
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  .cursor-spotlight {
+    display: none;
+  }
+}

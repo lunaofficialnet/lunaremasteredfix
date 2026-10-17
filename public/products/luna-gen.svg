@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" width="640" height="440">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17162280"/><stop offset="1" stop-color="#0b0a12"/>
+    </linearGradient>
+    <linearGradient id="ac2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#c4b5fd"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="440" rx="18" fill="url(#bg2)"/>
+  <rect x="1" y="1" width="638" height="438" rx="18" fill="none" stroke="#ffffff14"/>
+  <rect x="24" y="24" width="592" height="54" rx="12" fill="#ffffff06"/>
+  <circle cx="52" cy="51" r="11" fill="url(#ac2)"/>
+  <rect x="72" y="45" width="120" height="12" rx="6" fill="#ffffff2e"/>
+  <rect x="470" y="38" width="124" height="28" rx="8" fill="url(#ac2)"/>
+  <!-- terminal log -->
+  <rect x="24" y="94" width="366" height="322" rx="12" fill="#0a0910"/>
+  <rect x="24" y="94" width="366" height="30" rx="12" fill="#ffffff08"/>
+  <circle cx="44" cy="109" r="4" fill="#f87171"/><circle cx="60" cy="109" r="4" fill="#fbbf24"/><circle cx="76" cy="109" r="4" fill="#34d399"/>
+  <g font-family="monospace" font-size="12" fill="#8b5cf6">
+    <text x="42" y="150">&gt; generating tokens...</text>
+    <text x="42" y="174" fill="#6ee7b7">[ok] solved hcaptcha</text>
+    <text x="42" y="198" fill="#9aa">[+] token #0231 created</text>
+    <text x="42" y="222" fill="#6ee7b7">[ok] phone verified</text>
+    <text x="42" y="246" fill="#9aa">[+] token #0232 created</text>
+    <text x="42" y="270" fill="#6ee7b7">[ok] email verified</text>
+    <text x="42" y="294" fill="#9aa">[+] token #0233 created</text>
+    <text x="42" y="318" fill="#c4b5fd">rate: 182 / min</text>
+    <text x="42" y="342" fill="#6ee7b7">[ok] saved to output.txt</text>
+    <text x="42" y="366" fill="#8b5cf6">&gt; _</text>
+  </g>
+  <!-- stats -->
+  <g>
+    <rect x="406" y="94" width="210" height="100" rx="12" fill="#ffffff06"/>
+    <rect x="426" y="116" width="90" height="10" rx="5" fill="#ffffff1a"/>
+    <text x="426" y="162" font-family="sans-serif" font-size="30" fill="#f4f2ff">1,284</text>
+    <rect x="406" y="204" width="210" height="100" rx="12" fill="#ffffff06"/>
+    <rect x="426" y="226" width="110" height="10" rx="5" fill="#ffffff1a"/>
+    <text x="426" y="272" font-family="sans-serif" font-size="30" fill="#6ee7b7">99.2%</text>
+    <rect x="406" y="314" width="210" height="102" rx="12" fill="#8b5cf622"/>
+    <rect x="426" y="356" width="170" height="36" rx="10" fill="url(#ac2)"/>
+  </g>
+</svg>

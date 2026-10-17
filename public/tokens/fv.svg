@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300">
+  <defs><linearGradient id="fv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1430"/><stop offset="1" stop-color="#0b0a12"/></linearGradient></defs>
+  <rect width="480" height="300" rx="16" fill="url(#fv)"/>
+  <rect x="1" y="1" width="478" height="298" rx="16" fill="none" stroke="#a855f71f"/>
+  <text x="34" y="78" font-family="sans-serif" font-weight="700" font-size="54" fill="#f4f2ff">FV</text>
+  <text x="34" y="112" font-family="sans-serif" font-size="15" fill="#c4b5fd">Fully Verified</text>
+  <g transform="translate(360,54)"><circle r="40" fill="#8b5cf633"/><path d="M-16 2 l10 11 l22 -24" fill="none" stroke="#c4b5fd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g font-family="sans-serif" font-size="13" fill="#b9b6c9">
+    <circle cx="40" cy="168" r="4" fill="#34d399"/><text x="54" y="173">Phone Verified</text>
+    <circle cx="40" cy="200" r="4" fill="#34d399"/><text x="54" y="205">Email Verified</text>
+    <circle cx="40" cy="232" r="4" fill="#34d399"/><text x="54" y="237">Aged Accounts</text>
+    <circle cx="40" cy="264" r="4" fill="#34d399"/><text x="54" y="269">Low Ban Rate</text>
+  </g>
+</svg>

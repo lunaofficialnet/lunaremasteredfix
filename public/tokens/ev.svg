@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300">
+  <defs><linearGradient id="ev" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#121a2e"/><stop offset="1" stop-color="#0b0a12"/></linearGradient></defs>
+  <rect width="480" height="300" rx="16" fill="url(#ev)"/>
+  <rect x="1" y="1" width="478" height="298" rx="16" fill="none" stroke="#60a5fa1f"/>
+  <text x="34" y="78" font-family="sans-serif" font-weight="700" font-size="54" fill="#f4f2ff">EV</text>
+  <text x="34" y="112" font-family="sans-serif" font-size="15" fill="#93c5fd">Email Verified</text>
+  <g transform="translate(356,50)"><rect x="-36" y="-24" width="72" height="50" rx="8" fill="#60a5fa22" stroke="#93c5fd" stroke-width="3"/><path d="M-36 -20 l36 26 l36 -26" fill="none" stroke="#93c5fd" stroke-width="3"/></g>
+  <g font-family="sans-serif" font-size="13" fill="#b9b6c9">
+    <circle cx="40" cy="168" r="4" fill="#60a5fa"/><text x="54" y="173">Email Verified</text>
+    <circle cx="40" cy="200" r="4" fill="#60a5fa"/><text x="54" y="205">Fresh &amp; Aged Options</text>
+    <circle cx="40" cy="232" r="4" fill="#60a5fa"/><text x="54" y="237">Bulk Pricing</text>
+    <circle cx="40" cy="264" r="4" fill="#60a5fa"/><text x="54" y="269">Token Checker Included</text>
+  </g>
+</svg>
