@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import SectionHead from './SectionHead.jsx'
 import { siteConfig } from '../config/siteConfig.js'
+import SectionSeasonDecor from './season/SectionSeasonDecor.jsx'
 import './reviews.css'
 
 const ease = [0.22, 1, 0.36, 1]
@@ -65,6 +66,7 @@ export default function Reviews() {
   const avg = (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1)
   return (
     <section className="reviews-section" id="reviews">
+      <SectionSeasonDecor section="reviews" />
       <div className="container">
         <SectionHead {...sections.reviews} center />
         <motion.div

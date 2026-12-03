@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import SectionHead from './SectionHead.jsx'
 import Stars from './Stars.jsx'
 import { siteConfig } from '../config/siteConfig.js'
+import { usePerformance } from '../context/PerformanceContext.jsx'
 import PurchaseButton from './PurchaseButton.jsx'
 import PriceLabel from './PriceLabel.jsx'
 import { ArrowUpRight, Bolt } from './Icons.jsx'
@@ -16,11 +17,12 @@ const Check = () => (
 )
 
 function ProductCard({ p, index }) {
+  const { lite } = usePerformance()
   return (
     <motion.article
       className={`product-card ${p.highlighted ? 'featured' : ''}`}
-      initial={{ opacity: 0, y: 60, filter: 'blur(8px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+      initial={lite ? { opacity: 0, y: 24 } : { opacity: 0, y: 60, filter: 'blur(8px)' }}
+      whileInView={lite ? { opacity: 1, y: 0 } : { opacity: 1, y: 0, filter: 'blur(0px)' }}
       viewport={{ once: true, margin: '-8% 0px' }}
       transition={{ duration: 1.1, ease, delay: 0.12 * index }}
       onMouseMove={(e) => {
@@ -73,9 +75,10 @@ function ProductCard({ p, index }) {
 
 export default function Products() {
   const { sections, products } = siteConfig
+  const { lite } = usePerformance()
   return (
     <section className="products-section" id="products">
-      <Stars count={70} />
+      {!lite && <Stars count={70} />}
       <div className="container">
         <SectionHead {...sections.products} />
         <div className="product-grid">

@@ -1,0 +1,204 @@
+.season-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  pointer-events: none;
+}
+
+/* Fixed layer only if config uses layer: 'fixed' (currently unused — decor is per-section). */
+.season-decor-root {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.season-decor {
+  position: absolute;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.35));
+  user-select: none;
+}
+
+.season-section-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+
+.hero .season-section-decor {
+  z-index: 2;
+}
+
+.season-section-decor-img {
+  position: absolute;
+  height: auto;
+  max-width: min(160px, 28vw);
+  object-fit: contain;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.3));
+}
+
+.season-section-decor-img--tr {
+  right: clamp(12px, 4vw, 48px);
+  top: 10%;
+}
+.season-section-decor-img--tl {
+  left: clamp(12px, 4vw, 48px);
+  top: 12%;
+}
+.season-section-decor-img--br {
+  right: clamp(16px, 5vw, 56px);
+  bottom: 6%;
+}
+.season-section-decor-img--bl {
+  left: clamp(16px, 5vw, 56px);
+  bottom: 8%;
+}
+.season-section-decor-img--center {
+  left: 50%;
+  top: 58%;
+  max-width: min(240px, 52vw);
+  pointer-events: none;
+}
+
+/* Hero — split Santa anchored to left stat cards */
+.hero {
+  --santa-split: 47%;
+}
+
+.hero-santa-half {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.28));
+}
+
+.hero-cards.left .hero-santa-half {
+  left: -78px;
+  bottom: -6px;
+  width: min(252px, 27vw);
+}
+
+.hero-cards.left .hero-santa-half--back {
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent calc(var(--santa-split) - 6%),
+    #000 calc(var(--santa-split) + 10%)
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent calc(var(--santa-split) - 6%),
+    #000 calc(var(--santa-split) + 10%)
+  );
+}
+
+.hero-cards.left .hero-santa-half--front {
+  z-index: 3;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 calc(var(--santa-split) - 10%),
+    transparent calc(var(--santa-split) + 6%)
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 calc(var(--santa-split) - 10%),
+    transparent calc(var(--santa-split) + 6%)
+  );
+}
+
+.hero-card-slot {
+  position: absolute;
+  z-index: 2;
+}
+
+.hero-santa-half--flat {
+  left: 0;
+  bottom: 6vh;
+  width: min(220px, 24vw);
+  z-index: 2;
+}
+
+@media (max-width: 900px) {
+  .hero-santa-half--hide-mobile {
+    display: none;
+  }
+}
+.season-section-decor-img--star {
+  right: 8%;
+  top: 20%;
+}
+.season-section-decor-img--holly-accent {
+  left: 10%;
+  top: 26%;
+}
+.season-section-decor-img--candy {
+  right: 14%;
+  bottom: 18%;
+}
+
+footer .season-section-decor {
+  z-index: 0;
+}
+
+footer .season-section-decor-img--footer-santa {
+  right: clamp(-8px, 2vw, 24px);
+  bottom: 0;
+  width: min(150px, 34vw);
+  max-width: none;
+  opacity: 0.92;
+}
+
+.season-section-decor-img--hide-mobile {
+  display: block;
+}
+
+/* Page content above fixed seasonal layer */
+html.theme-winter .page > section,
+html.theme-winter .page > footer,
+html.theme-winter footer {
+  position: relative;
+  z-index: 6;
+}
+
+html.theme-winter .hero,
+html.theme-winter .products-section,
+html.theme-winter .tokens-section,
+html.theme-winter .reviews-section,
+html.theme-winter .vc-section,
+html.theme-winter .why-section,
+html.theme-winter .status-section,
+html.theme-winter footer {
+  overflow: visible;
+}
+
+@media (max-width: 900px) {
+  .season-decor--hide-mobile,
+  .season-section-decor-img--hide-mobile {
+    display: none;
+  }
+  .season-section-decor-img--center {
+    display: none;
+  }
+  .season-section-decor-img {
+    opacity: 0.45 !important;
+    max-width: 88px !important;
+  }
+}
+
+html.perf-lite .season-decor-root .season-decor {
+  display: none;
+}
+
+html.perf-lite .season-snow {
+  opacity: 0.65;
+}

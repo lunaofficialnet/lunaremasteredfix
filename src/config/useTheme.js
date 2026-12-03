@@ -21,6 +21,10 @@ export function applyTheme() {
     '--error': c.error,
   }
   for (const [k, v] of Object.entries(map)) if (v) root.setProperty(k, v)
+
+  document.documentElement.dataset.season = season
+  document.documentElement.classList.toggle('theme-winter', season === 'winter')
+  document.documentElement.classList.toggle('theme-halloween', season === 'halloween')
 }
 
 export function useTheme() {

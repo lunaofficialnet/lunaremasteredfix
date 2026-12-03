@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { siteConfig } from '../config/siteConfig.js'
+import SectionSeasonDecor from './season/SectionSeasonDecor.jsx'
 import { LunaMark, XIcon, RedditIcon, GithubIcon } from './Icons.jsx'
 
 const social = siteConfig.footer?.socials || {}
@@ -16,13 +17,14 @@ export default function Footer() {
         zIndex: 5,
       }}
     >
+      <SectionSeasonDecor section="footer" />
       <motion.div
         className="container"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-        style={{ display: 'flex', flexDirection: 'column', gap: 24 }}
+        style={{ display: 'flex', flexDirection: 'column', gap: 24, position: 'relative', zIndex: 2 }}
       >
         {links.length > 0 && (
           <nav className="footer-links" aria-label="Footer">

@@ -22,7 +22,7 @@ export const siteConfig = {
    * are kept so you can switch seasons later.
    */
   theme: {
-    season: 'default',
+    season: 'winter',
     colors: {
       default: {
         primary: '#8b5cf6',
@@ -101,6 +101,92 @@ export const siteConfig = {
 
   visitNotify: {
     endpoint: '/api/page-visit',
+  },
+
+  /**
+   * Hero performance — `liteMode: auto` eases animations on phones, small screens,
+   * low-end CPUs, and when the user prefers reduced motion.
+   * Set `liteMode: off` to force the full desktop animation set everywhere.
+   */
+  performance: {
+    liteMode: 'auto',
+    smoothScroll: true,
+  },
+
+  /**
+   * Seasonal layer — active when theme.season matches (e.g. winter).
+   * PNG paths live in public/season/winter/ (run scripts/process-winter-assets.py to rebuild).
+   */
+  seasons: {
+    winter: {
+      enabled: true,
+      snow: {
+        enabled: true,
+        count: 85,
+        maxCount: 110,
+      },
+      decorations: [
+        {
+          id: 'santa',
+          section: 'hero',
+          slot: 'santa',
+          src: '/season/winter/santa.png',
+          hideOnMobile: true,
+          heroSantaSplit: true,
+          splitAt: 0.52,
+        },
+        {
+          id: 'star',
+          section: 'hero',
+          slot: 'star',
+          src: '/season/winter/star.png',
+          width: 56,
+          opacity: 0.9,
+        },
+        {
+          id: 'holly',
+          section: 'hero',
+          slot: 'holly-accent',
+          src: '/season/winter/holly.png',
+          width: 72,
+          opacity: 0.85,
+        },
+        {
+          id: 'candy',
+          section: 'hero',
+          slot: 'candy',
+          src: '/season/winter/candy-cane.png',
+          width: 64,
+          opacity: 0.8,
+          rotate: 12,
+          hideOnMobile: true,
+        },
+        {
+          id: 'gingerbread',
+          section: 'reviews',
+          slot: 'br',
+          src: '/season/winter/gingerbread.png',
+          width: 88,
+          opacity: 0.65,
+        },
+        {
+          id: 'footer-santa',
+          section: 'footer',
+          slot: 'footer-santa',
+          src: '/season/winter/santa.png',
+          hideOnMobile: true,
+        },
+        {
+          id: 'lockup',
+          section: 'hero',
+          slot: 'center',
+          src: '/season/winter/merry-christmas.png',
+          width: 220,
+          opacity: 0.22,
+          hideOnMobile: true,
+        },
+      ],
+    },
   },
 
   links: {

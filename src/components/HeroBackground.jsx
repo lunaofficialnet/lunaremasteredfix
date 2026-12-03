@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { usePerformance } from '../context/PerformanceContext.jsx'
 
 // Shapes are drawn in a 1920x1080 space and scaled with `slice` so they always cover the viewport.
 const outer = 'M840 40 L1600 380 L1560 520 L1180 1020 L360 760 L250 470 Z'
@@ -19,15 +20,17 @@ const streaks = [
 ]
 
 export default function HeroBackground() {
+  const { lite } = usePerformance()
+
   return (
-    <div className="hero-bg" aria-hidden>
+    <div className={`hero-bg${lite ? ' hero-bg--lite' : ''}`} aria-hidden>
       <motion.svg
         viewBox="0 0 1920 1080"
         preserveAspectRatio="xMidYMid slice"
         className="hero-bg-svg"
-        initial={{ opacity: 0, scale: 1.08 }}
+        initial={lite ? false : { opacity: 0, scale: 1.08 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: lite ? 0.4 : 2.2, ease: [0.22, 1, 0.36, 1] }}
       >
         <defs>
           <linearGradient id="hb-outer" x1="0.2" y1="0" x2="0.8" y2="1">
@@ -74,25 +77,29 @@ export default function HeroBackground() {
         <rect x="0" y="0" width="1920" height="1080" fill="url(#hb-center)" />
         <ellipse cx="960" cy="640" rx="260" ry="120" fill="url(#hb-dots)" opacity="0.7" />
 
-        <g filter="url(#hb-glow)">
-          {streaks.map((s, i) => (
-            <path
-              key={i}
-              d={s.d}
-              className="streak"
-              pathLength="1000"
-              style={{ animationDuration: `${s.dur}s`, animationDelay: `${s.delay}s` }}
-            />
-          ))}
-        </g>
+        {!lite && (
+          <g filter="url(#hb-glow)">
+            {streaks.map((s, i) => (
+              <path
+                key={i}
+                d={s.d}
+                className="streak"
+                pathLength="1000"
+                style={{ animationDuration: `${s.dur}s`, animationDelay: `${s.delay}s` }}
+              />
+            ))}
+          </g>
+        )}
       </motion.svg>
 
-      <motion.div
-        className="hero-beam"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 2.5, delay: 0.8 }}
-      />
+      {!lite && (
+        <motion.div
+          className="hero-beam"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 2.5, delay: 0.8 }}
+        />
+      )}
       <div className="hero-vignette" />
     </div>
   )

@@ -5,30 +5,48 @@ import Nav from './Nav.jsx'
 import RevealText from './RevealText.jsx'
 import LiveNumber from './LiveNumber.jsx'
 import { siteConfig } from '../config/siteConfig.js'
+import { usePerformance } from '../context/PerformanceContext.jsx'
 import PurchaseButton from './PurchaseButton.jsx'
 import { Database, Scan, ChartIcon, RefreshIcon, FilterIcon, Chevron, SolIcon, Swap } from './Icons.jsx'
+import SectionSeasonDecor from './season/SectionSeasonDecor.jsx'
+import { HeroSantaBack, HeroSantaFront, HeroSantaFlat } from './season/HeroSantaSplit.jsx'
 import './hero.css'
 
 const ease = [0.22, 1, 0.36, 1]
 const hero = siteConfig.hero
 
-function useMouseParallax() {
+function useMouseParallax(enabled) {
   const x = useMotionValue(0)
   const y = useMotionValue(0)
   const sx = useSpring(x, { stiffness: 60, damping: 20 })
   const sy = useSpring(y, { stiffness: 60, damping: 20 })
   useEffect(() => {
-    const onMove = (e) => {
-      x.set(e.clientX / window.innerWidth - 0.5)
-      y.set(e.clientY / window.innerHeight - 0.5)
+    if (!enabled) {
+      x.set(0)
+      y.set(0)
+      return undefined
     }
-    window.addEventListener('mousemove', onMove)
-    return () => window.removeEventListener('mousemove', onMove)
-  }, [x, y])
+    let raf = 0
+    const onMove = (e) => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        x.set(e.clientX / window.innerWidth - 0.5)
+        y.set(e.clientY / window.innerHeight - 0.5)
+      })
+    }
+    window.addEventListener('mousemove', onMove, { passive: true })
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('mousemove', onMove)
+    }
+  }, [enabled, x, y])
   return [sx, sy]
 }
 
-function Floating({ children, amp = 8, dur = 6, delay = 0, className, style }) {
+function Floating({ children, amp = 8, dur = 6, delay = 0, className, style, active = true }) {
+  if (!active) {
+    return <div className={className} style={style}>{children}</div>
+  }
   return (
     <motion.div
       className={className}
@@ -41,17 +59,19 @@ function Floating({ children, amp = 8, dur = 6, delay = 0, className, style }) {
   )
 }
 
-function LeftCards({ mx, my }) {
+function LeftCards({ mx, my, lite }) {
   const px = useTransform(mx, (v) => v * -26)
   const py = useTransform(my, (v) => v * -18)
   return (
     <motion.div className="hero-cards left" style={{ x: px, y: py }}>
+      <HeroSantaBack />
       <motion.div
+        className="hero-card-slot"
         initial={{ opacity: 0, x: -260, y: 220, rotate: -24 }}
         animate={{ opacity: 1, x: 0, y: 0, rotate: 0 }}
         transition={{ duration: 1.8, ease, delay: 0.9 }}
       >
-        <Floating amp={7} dur={6.5}>
+        <Floating amp={7} dur={6.5} active={!lite}>
           <div className="stat-card glass cap-card">
             <div className="stat-icons">
               <ChartIcon />
@@ -61,7 +81,7 @@ function LeftCards({ mx, my }) {
             <div className="stat-label">{hero.stats.marketCap.label}</div>
             <div className="stat-big">
               {hero.stats.marketCap.prefix}
-              <LiveNumber from={hero.stats.marketCap.from} to={hero.stats.marketCap.to} delay={1.2} duration={3.2} drift={0.04} decimals={1} />
+              <LiveNumber from={hero.stats.marketCap.from} to={hero.stats.marketCap.to} delay={lite ? 0 : 1.2} duration={lite ? 0.8 : 3.2} drift={lite ? 0 : 0.04} decimals={1} />
               {hero.stats.marketCap.suffix}
             </div>
           </div>
@@ -69,16 +89,17 @@ function LeftCards({ mx, my }) {
       </motion.div>
 
       <motion.div
+        className="hero-card-slot"
         initial={{ opacity: 0, x: -200, y: 260, rotate: -18 }}
         animate={{ opacity: 1, x: 0, y: 0, rotate: 0 }}
         transition={{ duration: 1.8, ease, delay: 0.75 }}
       >
-        <Floating amp={9} dur={7} delay={0.6}>
+        <Floating amp={9} dur={7} delay={0.6} active={!lite}>
           <div className="stat-card glass price-card">
             <div className="stat-label">{hero.stats.price.label}</div>
             <div className="stat-price">
               {hero.stats.price.prefix}
-              <LiveNumber from={hero.stats.price.from} to={hero.stats.price.to} delay={1} duration={3.4} drift={0.01} decimals={1} />
+              <LiveNumber from={hero.stats.price.from} to={hero.stats.price.to} delay={lite ? 0 : 1} duration={lite ? 0.8 : 3.4} drift={lite ? 0 : 0.01} decimals={1} />
               {hero.stats.price.suffix}
             </div>
             <div className="stat-change">
@@ -96,11 +117,12 @@ function LeftCards({ mx, my }) {
           </div>
         </Floating>
       </motion.div>
+      <HeroSantaFront />
     </motion.div>
   )
 }
 
-function RightCards({ mx, my }) {
+function RightCards({ mx, my, lite }) {
   const px = useTransform(mx, (v) => v * -22)
   const py = useTransform(my, (v) => v * -16)
   return (
@@ -110,7 +132,7 @@ function RightCards({ mx, my }) {
         animate={{ opacity: 1, x: 0, y: 0, rotate: 0 }}
         transition={{ duration: 1.8, ease, delay: 0.95 }}
       >
-        <Floating amp={8} dur={6.8} delay={0.3}>
+        <Floating amp={8} dur={6.8} delay={0.3} active={!lite}>
           <div className="stat-card glass sol-card">
             <div className="sol-head">
               <span className="sol-icon">
@@ -154,7 +176,7 @@ function RightCards({ mx, my }) {
         animate={{ opacity: 1, x: 0, y: 0, rotate: 0 }}
         transition={{ duration: 1.8, ease, delay: 1.05 }}
       >
-        <Floating amp={6} dur={5.8} delay={1}>
+        <Floating amp={6} dur={5.8} delay={1} active={!lite}>
           <div className="stat-card glass reward-card">
             <div className="stat-icons">
               <ChartIcon />
@@ -175,26 +197,29 @@ function RightCards({ mx, my }) {
 }
 
 export default function Hero() {
-  const [mx, my] = useMouseParallax()
+  const { lite } = usePerformance()
+  const showStatCards = !lite
+  const [mx, my] = useMouseParallax(showStatCards)
 
   return (
     <section className="hero">
+      <SectionSeasonDecor section="hero" />
       <HeroBackground />
       <Nav />
 
       <div className="hero-content">
         <motion.div
           className="hero-badge"
-          initial={{ opacity: 0, y: 14 }}
+          initial={lite ? { opacity: 0, y: 10 } : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease, delay: 1.7 }}
+          transition={{ duration: lite ? 0.5 : 1, ease, delay: lite ? 0.1 : 1.7 }}
         >
           <span className="badge-new">{hero.badge.label}</span>
           <motion.span
             className="badge-text"
-            initial={{ opacity: 0, filter: 'blur(4px)' }}
-            animate={{ opacity: 1, filter: 'blur(0px)' }}
-            transition={{ duration: 0.75, ease, delay: 2.05 }}
+            initial={lite ? { opacity: 0 } : { opacity: 0, filter: 'blur(4px)' }}
+            animate={lite ? { opacity: 1 } : { opacity: 1, filter: 'blur(0px)' }}
+            transition={{ duration: lite ? 0.4 : 0.75, ease, delay: lite ? 0.2 : 2.05 }}
           >
             <Scan /> {hero.badge.text}
           </motion.span>
@@ -216,18 +241,18 @@ export default function Hero() {
 
         <motion.p
           className="hero-sub"
-          initial={{ opacity: 0, y: 12, filter: 'blur(6px)' }}
-          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          transition={{ duration: 1, ease, delay: 1.5 }}
+          initial={lite ? { opacity: 0, y: 8 } : { opacity: 0, y: 12, filter: 'blur(6px)' }}
+          animate={lite ? { opacity: 1, y: 0 } : { opacity: 1, y: 0, filter: 'blur(0px)' }}
+          transition={{ duration: lite ? 0.45 : 1, ease, delay: lite ? 0.25 : 1.5 }}
         >
           {hero.subheadline}
         </motion.p>
 
         <div className="hero-ctas">
           <motion.div
-            initial={{ opacity: 0, y: 16, scale: 0.92 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 1, ease, delay: 1.7 }}
+            initial={lite ? { opacity: 0, y: 10 } : { opacity: 0, y: 16, scale: 0.92 }}
+            animate={lite ? { opacity: 1, y: 0 } : { opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: lite ? 0.45 : 1, ease, delay: lite ? 0.3 : 1.7 }}
           >
             <PurchaseButton
               className="btn btn-primary hero-cta"
@@ -240,17 +265,23 @@ export default function Hero() {
           <motion.a
             href={hero.ctaSecondary.href}
             className="btn btn-ghost hero-cta"
-            initial={{ opacity: 0, y: 16, scale: 0.92 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 1, ease, delay: 1.85 }}
+            initial={lite ? { opacity: 0, y: 10 } : { opacity: 0, y: 16, scale: 0.92 }}
+            animate={lite ? { opacity: 1, y: 0 } : { opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: lite ? 0.45 : 1, ease, delay: lite ? 0.35 : 1.85 }}
           >
             {hero.ctaSecondary.label}
           </motion.a>
         </div>
       </div>
 
-      <LeftCards mx={mx} my={my} />
-      <RightCards mx={mx} my={my} />
+      {showStatCards ? (
+        <>
+          <LeftCards mx={mx} my={my} lite={lite} />
+          <RightCards mx={mx} my={my} lite={lite} />
+        </>
+      ) : (
+        <HeroSantaFlat />
+      )}
     </section>
   )
 }

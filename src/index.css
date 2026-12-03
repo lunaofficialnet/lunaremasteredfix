@@ -361,3 +361,22 @@ button {
     width: calc(100% - 48px);
   }
 }
+
+/* Auto-applied on phones, small viewports, and low-end devices (see PerformanceProvider). */
+html.perf-lite .glass,
+html.perf-lite .nav-pill.glass {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+html.perf-lite .hero {
+  min-height: min(100vh, 720px);
+}
+
+html.reduced-motion *,
+html.reduced-motion *::before,
+html.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

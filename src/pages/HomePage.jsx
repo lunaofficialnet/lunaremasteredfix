@@ -14,9 +14,11 @@ import Features from '../components/Features.jsx'
 import VcCrashPoints from '../components/VcCrashPoints.jsx'
 import Status from '../components/Status.jsx'
 import Footer from '../components/Footer.jsx'
+import { usePerformance } from '../context/PerformanceContext.jsx'
 
 export default function HomePage() {
   const { features } = siteConfig
+  const { smoothScroll } = usePerformance()
 
   useEffect(() => {
     applyTheme()
@@ -24,6 +26,22 @@ export default function HomePage() {
   }, [])
 
   useEffect(() => {
+    const onClick = (e) => {
+      const a = e.target.closest('a[href^="#"]')
+      if (!a) return
+      const id = a.getAttribute('href').slice(1)
+      const el = id === 'top' ? document.body : document.getElementById(id)
+      if (!el) return
+      e.preventDefault()
+      const top = el.getBoundingClientRect().top + window.scrollY + (id === 'top' ? 0 : -80)
+      window.scrollTo({ top, behavior: 'smooth' })
+    }
+
+    if (!smoothScroll) {
+      document.addEventListener('click', onClick)
+      return () => document.removeEventListener('click', onClick)
+    }
+
     const lenis = new Lenis({ duration: 1.25, easing: (t) => 1 - Math.pow(1 - t, 4) })
     let raf
     const loop = (time) => {
@@ -32,7 +50,7 @@ export default function HomePage() {
     }
     raf = requestAnimationFrame(loop)
 
-    const onClick = (e) => {
+    const onClickLenis = (e) => {
       const a = e.target.closest('a[href^="#"]')
       if (!a) return
       const id = a.getAttribute('href').slice(1)
@@ -42,14 +60,14 @@ export default function HomePage() {
         lenis.scrollTo(el, { offset: id === 'top' ? 0 : -80 })
       }
     }
-    document.addEventListener('click', onClick)
+    document.addEventListener('click', onClickLenis)
 
     return () => {
       cancelAnimationFrame(raf)
       lenis.destroy()
-      document.removeEventListener('click', onClick)
+      document.removeEventListener('click', onClickLenis)
     }
-  }, [])
+  }, [smoothScroll])
 
   return (
     <div className="page" id="top">

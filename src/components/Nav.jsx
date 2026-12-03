@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { siteConfig } from '../config/siteConfig.js'
+import { usePerformance } from '../context/PerformanceContext.jsx'
 import { LunaMark, XIcon, RedditIcon, GithubIcon, Bolt } from './Icons.jsx'
 
 const links = siteConfig.nav.links.map((l, i) => ({ ...l, active: i === 0 }))
@@ -12,12 +13,18 @@ const SCROLL_AWAY = 120
 const SCROLL_BACK = 72
 
 export default function Nav() {
-  const [linksOpen, setLinksOpen] = useState(false)
+  const { lite } = usePerformance()
+  const [linksOpen, setLinksOpen] = useState(lite)
   const [replayKey, setReplayKey] = useState(0)
   const armedRef = useRef(false)
   const replayingRef = useRef(false)
 
   useEffect(() => {
+    if (lite) {
+      setLinksOpen(true)
+      replayingRef.current = false
+      return undefined
+    }
     replayingRef.current = true
     setLinksOpen(false)
     const t = setTimeout(() => {
@@ -25,9 +32,10 @@ export default function Nav() {
       replayingRef.current = false
     }, LINKS_DELAY_MS)
     return () => clearTimeout(t)
-  }, [replayKey])
+  }, [replayKey, lite])
 
   useEffect(() => {
+    if (lite) return undefined
     let lastY = window.scrollY
 
     const onScroll = () => {
@@ -55,10 +63,13 @@ export default function Nav() {
 
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [linksOpen])
+  }, [linksOpen, lite])
+
+  const showNavStagger = !lite
 
   return (
     <header className="nav">
+      {showNavStagger && (
       <motion.div
         key={`socials-${replayKey}`}
         className="nav-socials"
@@ -80,22 +91,27 @@ export default function Nav() {
           </motion.a>
         ))}
       </motion.div>
+      )}
 
       <motion.nav
         key={`pill-${replayKey}`}
-        layout
+        layout={!lite}
         className="nav-pill glass"
-        initial={{ opacity: 0, y: -16, filter: 'blur(8px)' }}
-        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-        transition={{ duration: 1, ease, delay: 0.5, layout: { duration: 0.9, ease } }}
+        initial={lite ? { opacity: 0, y: -8 } : { opacity: 0, y: -16, filter: 'blur(8px)' }}
+        animate={lite ? { opacity: 1, y: 0 } : { opacity: 1, y: 0, filter: 'blur(0px)' }}
+        transition={
+          lite
+            ? { duration: 0.35, ease }
+            : { duration: 1, ease, delay: 0.5, layout: { duration: 0.9, ease } }
+        }
         style={{ borderRadius: 14 }}
       >
         <motion.a layout href="#top" className="nav-logo">
           <motion.span
             key={`logo-${replayKey}`}
-            initial={{ rotate: -90, scale: 0.6 }}
+            initial={lite ? false : { rotate: -90, scale: 0.6 }}
             animate={{ rotate: 0, scale: 1 }}
-            transition={{ duration: 1.2, ease, delay: 0.7 }}
+            transition={{ duration: lite ? 0.35 : 1.2, ease, delay: lite ? 0 : 0.7 }}
             style={{ display: 'grid' }}
           >
             {siteConfig.site.logoSrc ? (
@@ -121,10 +137,17 @@ export default function Nav() {
               {links.map((l) => (
                 <motion.li
                   key={l.label}
-                  variants={{
-                    hidden: { opacity: 0, x: -8, filter: 'blur(6px)' },
-                    show: { opacity: 1, x: 0, filter: 'blur(0px)', transition: { duration: 0.6, ease } },
-                  }}
+                  variants={
+                    lite
+                      ? {
+                          hidden: { opacity: 0 },
+                          show: { opacity: 1, transition: { duration: 0.25, ease } },
+                        }
+                      : {
+                          hidden: { opacity: 0, x: -8, filter: 'blur(6px)' },
+                          show: { opacity: 1, x: 0, filter: 'blur(0px)', transition: { duration: 0.6, ease } },
+                        }
+                  }
                 >
                   <a href={l.href || '#'} className={l.active ? 'active' : ''}>
                     {l.label}
@@ -136,20 +159,22 @@ export default function Nav() {
         </AnimatePresence>
       </motion.nav>
 
-      <motion.a
-        key={`cta-${replayKey}`}
-        href={siteConfig.nav.cta.href}
-        className="open-app"
-        initial={{ opacity: 0, x: 20, filter: 'blur(8px)' }}
-        animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-        transition={{ duration: 1, ease, delay: 1.4 }}
-      >
-        <Bolt />
-        <span>
-          <strong>{siteConfig.nav.cta.label}</strong>
-          <small>{siteConfig.nav.cta.sublabel}</small>
-        </span>
-      </motion.a>
+      {showNavStagger && (
+        <motion.a
+          key={`cta-${replayKey}`}
+          href={siteConfig.nav.cta.href}
+          className="open-app"
+          initial={{ opacity: 0, x: 20, filter: 'blur(8px)' }}
+          animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+          transition={{ duration: 1, ease, delay: 1.4 }}
+        >
+          <Bolt />
+          <span>
+            <strong>{siteConfig.nav.cta.label}</strong>
+            <small>{siteConfig.nav.cta.sublabel}</small>
+          </span>
+        </motion.a>
+      )}
     </header>
   )
 }

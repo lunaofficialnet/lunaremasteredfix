@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
+import { usePerformance } from '../context/PerformanceContext.jsx'
 
-const wordVariants = {
+const wordVariantsFull = {
   hidden: { y: '110%', opacity: 0, filter: 'blur(10px)', rotate: 4 },
   show: (i) => ({
     y: '0%',
@@ -8,6 +9,15 @@ const wordVariants = {
     filter: 'blur(0px)',
     rotate: 0,
     transition: { duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: i },
+  }),
+}
+
+const wordVariantsLite = {
+  hidden: { y: '100%', opacity: 0 },
+  show: (i) => ({
+    y: '0%',
+    opacity: 1,
+    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: i },
   }),
 }
 
@@ -25,6 +35,8 @@ export default function RevealText({
   /** Set false on large display type so descenders (g, y) are not clipped. */
   mask = true,
 }) {
+  const { lite } = usePerformance()
+  const wordVariants = lite ? wordVariantsLite : wordVariantsFull
   const words = text.split(' ')
   const Tag = motion[as]
   const trigger = animate
